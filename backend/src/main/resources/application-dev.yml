@@ -1,0 +1,7 @@
+spring:
+  datasource:
+
+
+logging:
+  level:
+    com.jeeva.musicstreaming: DEBUG

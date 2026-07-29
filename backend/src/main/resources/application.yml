@@ -1,0 +1,57 @@
+spring:
+
+  application:
+    name: music-streaming-platform
+
+  spring:
+    datasource:
+
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+
+
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  profiles:
+    active: dev
+
+
+  docker:
+    compose:
+      enabled: false
+
+logging:
+
+  level:
+    root: INFO
+
+    com.jeeva.musicstreaming: DEBUG
+
+    org.springframework: INFO
+
+    org.hibernate.SQL: DEBUG
+
+    org.hibernate.orm.jdbc.bind: TRACE
+
+management:
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+  endpoint:
+    health:
+      show-details: always
