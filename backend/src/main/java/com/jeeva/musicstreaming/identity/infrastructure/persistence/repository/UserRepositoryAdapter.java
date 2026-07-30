@@ -1,23 +1,27 @@
 package com.jeeva.musicstreaming.identity.infrastructure.persistence.repository;
 
+import com.jeeva.musicstreaming.identity.application.RegistrationService;
 import com.jeeva.musicstreaming.identity.domain.model.Email;
 import com.jeeva.musicstreaming.identity.domain.model.User;
 import com.jeeva.musicstreaming.identity.domain.repository.UserRepository;
 import com.jeeva.musicstreaming.identity.infrastructure.persistence.entity.UserEntity;
 import com.jeeva.musicstreaming.identity.infrastructure.persistence.mapper.UserPersistenceMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-@Slf4j
+
 @Repository
 @RequiredArgsConstructor
 public class UserRepositoryAdapter implements UserRepository {
 
     private final UserPersistenceMapper userPersistenceMapper;
     private final JpaUserRepository jpaUserRepository;
+    private static final Logger log =
+            LoggerFactory.getLogger(UserRepositoryAdapter.class);
 
     @Override
     public Optional<User> findByEmail(Email email) {

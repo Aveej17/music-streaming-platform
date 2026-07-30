@@ -7,13 +7,11 @@ import java.util.UUID;
 
 public class User {
 
-    UUID id;
-
-    Email email;
-
-    Password password;
-
-    String displayName;
+    private final UUID id;
+    private final Email email;
+    private Password password;
+    private String displayName;
+    private UserStatus status;
 
     public User(UUID id,
                 Email email,
@@ -28,14 +26,13 @@ public class User {
         this.status = status;
     }
 
-    UserStatus status;
-
     public User(
             String displayName,
             Email email,
             Password password
 
     ) {
+        this.id = UUID.randomUUID();
         this.email = email;
         this.password = password;
         this.displayName = displayName;

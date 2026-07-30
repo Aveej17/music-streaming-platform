@@ -8,17 +8,19 @@ import com.jeeva.musicstreaming.identity.dto.RegisterUserRequest;
 import com.jeeva.musicstreaming.identity.dto.RegisterUserResponse;
 import com.jeeva.musicstreaming.identity.exception.EmailAlreadyExistsException;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RegistrationService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private static final Logger log =
+            LoggerFactory.getLogger(RegistrationService.class);
 
     public RegisterUserResponse register(RegisterUserRequest request) {
 
@@ -32,6 +34,9 @@ public class RegistrationService {
             log.warn("Registration rejected. Duplicate email={}", email.getValue());
             throw new EmailAlreadyExistsException(email.getValue());
         }
+
+        log.debug("validating password for user with email={}", email.getValue());
+        Password.validate(request.password());
 
         log.debug("Encoding password.");
 

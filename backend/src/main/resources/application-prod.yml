@@ -4,7 +4,3 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
 
-logging:
-  level:
-    root: INFO
-    com.jeeva.musicstreaming: INFO
