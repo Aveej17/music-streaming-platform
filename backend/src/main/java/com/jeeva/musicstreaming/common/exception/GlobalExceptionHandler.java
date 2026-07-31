@@ -40,6 +40,8 @@ public class GlobalExceptionHandler {
             InvalidEmailException ex,
             HttpServletRequest request) {
 
+        log.warn("Business exception: {}", ex.getMessage(), ex);
+
         return buildError(
                 HttpStatus.BAD_REQUEST,
                 ErrorCode.INVALID_EMAIL,
@@ -52,6 +54,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleWeakPassword(
             WeakPasswordException ex,
             HttpServletRequest request) {
+
+        log.warn("Business exception: {}", ex.getMessage(), ex);
 
         return buildError(
                 HttpStatus.BAD_REQUEST,
@@ -71,7 +75,7 @@ public class GlobalExceptionHandler {
         return buildError(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 ErrorCode.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred.",
+                "Something went wrong.",
                 request
         );
     }
@@ -80,6 +84,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleInvalidCredentials(
             InvalidCredentialsException ex,
             HttpServletRequest request) {
+
+        log.warn("Business exception: {}", ex.getMessage(), ex);
 
         return buildError(
                 HttpStatus.UNAUTHORIZED,
@@ -93,6 +99,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleValidationException(
             MethodArgumentNotValidException ex,
             HttpServletRequest request) {
+
+        log.warn("Business exception: {}", ex.getMessage(), ex);
 
         String message = ex.getBindingResult()
                 .getFieldErrors()

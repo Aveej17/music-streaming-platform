@@ -23,6 +23,7 @@ public class UserPersistenceMapper {
         entity.setPasswordHash(user.getPassword().getHash());
         entity.setDisplayName(user.getDisplayName());
         entity.setStatus(user.getStatus());
+        entity.setRole(user.getRole());
 
         return entity;
     }
@@ -38,7 +39,8 @@ public class UserPersistenceMapper {
                 new Email(entity.getEmail()),
                 new Password(entity.getPasswordHash()),
                 entity.getDisplayName(),
-                entity.getStatus()
+                entity.getStatus(),
+                entity.getRole()
         );
     }
 }

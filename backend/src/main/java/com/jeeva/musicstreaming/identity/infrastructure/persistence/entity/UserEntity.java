@@ -1,5 +1,6 @@
 package com.jeeva.musicstreaming.identity.infrastructure.persistence.entity;
 
+import com.jeeva.musicstreaming.identity.domain.enums.Role;
 import com.jeeva.musicstreaming.identity.domain.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -25,4 +26,8 @@ public class UserEntity {
 
     @Enumerated(EnumType.STRING)
     private UserStatus status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
 }

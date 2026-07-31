@@ -38,6 +38,7 @@ public class JwtServiceImpl implements JwtService {
                 .issuedAt(now)
                 .expiration(expiry)
                 .claim("email", user.getEmail().getValue())
+                .claim("role", user.getRole().name())
                 .signWith(secretKey)
                 .compact();
     }

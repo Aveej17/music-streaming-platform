@@ -1,6 +1,5 @@
 package com.jeeva.musicstreaming.identity.infrastructure.persistence.repository;
 
-import com.jeeva.musicstreaming.identity.application.RegistrationService;
 import com.jeeva.musicstreaming.identity.domain.model.Email;
 import com.jeeva.musicstreaming.identity.domain.model.User;
 import com.jeeva.musicstreaming.identity.domain.repository.UserRepository;
@@ -12,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Repository
@@ -50,5 +50,14 @@ public class UserRepositoryAdapter implements UserRepository {
         log.debug("Mapping persisted entity back to domain.");
 
         return userPersistenceMapper.toDomain(saved);
+    }
+
+    @Override
+    public Optional<User> findById(UUID userId) {
+
+        log.debug("Finding user by id={}", userId);
+
+        return jpaUserRepository.findById(userId)
+                .map(userPersistenceMapper::toDomain);
     }
 }
