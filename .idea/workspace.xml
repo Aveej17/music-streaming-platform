@@ -5,33 +5,34 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23e83a3d-bda6-47c1-941b-df021ab4b180" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Docs/api/addSong.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Docs/api/createAlbum.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Docs/progress/day-04.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/AlbumService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/SongService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/AlbumController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/SongController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/enums/AlbumStatus.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/AlbumRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/SongRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/CreateAlbumRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/CreateAlbumResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/exception/AlbumNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/exception/ArtistNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/entity/AlbumEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/entity/SongEntity.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/mapper/AlbumPersistenceMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/mapper/SongPersistenceMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/AlbumRepositoryImpl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaAlbumRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaSongRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/SongRepositoryImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Docs/api/consumer-api-design-v1.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/services/CatalogQueryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/CatalogController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/search/AlbumSearchResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/search/ArtistSearchResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/search/SearchResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/search/SongSearchResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/summary/AlbumSummaryResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/summary/ArtistSummaryResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/summary/SongSummaryResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/exception/AlbumCannotBePublishedException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/InvalidSortFieldException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/validation/AllowedSortFields.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/validation/PageableValidator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/AlbumService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/AlbumService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/AlbumController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/AlbumController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Album.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Album.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Song.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Song.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/AlbumRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/AlbumRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/ArtistRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/ArtistRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/SongRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/SongRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/AlbumRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/AlbumRepositoryImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/ArtistRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/ArtistRepositoryImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaAlbumRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaAlbumRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaArtistRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaArtistRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaSongRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaSongRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/SongRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/SongRepositoryImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/enums/ErrorCode.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/enums/ErrorCode.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" afterDir="false" />

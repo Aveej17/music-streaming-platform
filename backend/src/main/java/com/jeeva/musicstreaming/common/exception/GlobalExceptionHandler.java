@@ -1,6 +1,7 @@
 package com.jeeva.musicstreaming.common.exception;
 
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import com.jeeva.musicstreaming.catalog.exception.AlbumCannotBePublishedException;
 import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
 import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
 import com.jeeva.musicstreaming.common.exception.enums.ErrorCode;
@@ -169,7 +170,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(AlbumNotFoundException.class)
-    public ResponseEntity<ApiError> handleArtistNotFound(
+    public ResponseEntity<ApiError> handleAlbumNotFound(
             AlbumNotFoundException ex,
             HttpServletRequest request) {
 
@@ -186,6 +187,34 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(error);
+    }
+
+    @ExceptionHandler(AlbumCannotBePublishedException.class)
+    public ResponseEntity<ApiError> handleCannotPublished(
+            AlbumCannotBePublishedException ex,
+            HttpServletRequest request) {
+
+        log.warn("Album cannot be published because it contains no songs.", ex);
+
+        return buildError(
+                HttpStatus.CONFLICT,
+                ErrorCode.ALBUM_CANNOT_BE_PUBLISHED,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(InvalidSortFieldException.class)
+    public ResponseEntity<ApiError> handleInvalidSortField(
+            InvalidSortFieldException ex,
+            HttpServletRequest request) {
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.INVALID_SORT_FIELD,
+                ex.getMessage(),
+                request
+        );
     }
 
 

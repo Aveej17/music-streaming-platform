@@ -1,6 +1,7 @@
 package com.jeeva.musicstreaming.catalog.domain.model;
 
 import com.jeeva.musicstreaming.catalog.domain.enums.AlbumStatus;
+import com.jeeva.musicstreaming.catalog.exception.AlbumCannotBePublishedException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,5 +62,18 @@ public class Album {
 
     public void addSong(UUID songId) {
         this.songIds.add(songId);
+    }
+
+    public void publish() {
+
+        if (status == AlbumStatus.PUBLISHED) {
+            return;
+        }
+
+        if (songIds.isEmpty()) {
+            throw new AlbumCannotBePublishedException(albumId);
+        }
+
+        status = AlbumStatus.PUBLISHED;
     }
 }

@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @Slf4j
 @RestController
 @RequestMapping("/api/v1/admin/albums")
@@ -30,5 +32,17 @@ public class AlbumController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+
+    @PutMapping("/{albumId}/publish")
+    public ResponseEntity<Void> publishAlbum(
+            @PathVariable UUID albumId) {
+
+        log.info("Received publish album request. albumId={}", albumId);
+
+        albumService.publishAlbum(albumId);
+
+        return ResponseEntity.ok().build();
     }
 }

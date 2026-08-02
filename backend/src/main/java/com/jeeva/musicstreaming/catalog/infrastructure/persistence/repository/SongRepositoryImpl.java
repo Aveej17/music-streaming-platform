@@ -1,13 +1,17 @@
 package com.jeeva.musicstreaming.catalog.infrastructure.persistence.repository;
 
+import com.jeeva.musicstreaming.catalog.domain.enums.AlbumStatus;
 import com.jeeva.musicstreaming.catalog.domain.model.Song;
 import com.jeeva.musicstreaming.catalog.domain.repository.SongRepository;
 import com.jeeva.musicstreaming.catalog.infrastructure.persistence.entity.SongEntity;
 import com.jeeva.musicstreaming.catalog.infrastructure.persistence.mapper.SongPersistenceMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -52,5 +56,31 @@ public class SongRepositoryImpl implements SongRepository {
         }
 
         return song;
+    }
+
+    @Override
+    public List<Song> searchPublishedByTitle(String query) {
+
+        log.debug("Searching published songs. query={}", query);
+
+        return jpaSongRepository
+                .searchPublishedSongs(
+                        AlbumStatus.PUBLISHED,
+                        query
+                )
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+
+    @Override
+    public Page<Song> findVisibleSongs(Pageable pageable) {
+
+        log.debug("Fetching published songs.");
+
+        return jpaSongRepository
+                .findVisibleSongs(pageable)
+                .map(mapper::toDomain);
     }
 }

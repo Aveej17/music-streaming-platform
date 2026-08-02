@@ -6,8 +6,14 @@ import com.jeeva.musicstreaming.catalog.infrastructure.persistence.entity.Artist
 import com.jeeva.musicstreaming.catalog.infrastructure.persistence.mapper.ArtistPersistenceMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.Pageable;
+
+
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -52,4 +58,29 @@ public class ArtistRepositoryImpl implements ArtistRepository {
 
         return artist;
     }
+
+    @Override
+    public List<Artist> searchByName(String query) {
+
+        log.debug("Searching artists. query={}", query);
+
+        return jpaArtistRepository
+                .findByNameContainingIgnoreCase(query)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public Page<Artist> findAll(Pageable pageable) {
+
+        log.debug("Fetching artists. page={}, size={}",
+                pageable.getPageNumber(),
+                pageable.getPageSize());
+
+        return jpaArtistRepository
+                .findAll(pageable)
+                .map(mapper::toDomain);
+    }
+
 }

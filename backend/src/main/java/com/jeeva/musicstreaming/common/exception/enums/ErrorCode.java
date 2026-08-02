@@ -22,5 +22,9 @@ public enum ErrorCode {
 
     ALBUM_NOT_FOUND,
 
-    INVALID_UUID
+    INVALID_UUID,
+
+    ALBUM_CANNOT_BE_PUBLISHED,
+
+    INVALID_SORT_FIELD,
 }

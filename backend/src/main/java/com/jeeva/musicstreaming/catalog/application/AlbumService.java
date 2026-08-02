@@ -5,10 +5,14 @@ import com.jeeva.musicstreaming.catalog.domain.repository.AlbumRepository;
 import com.jeeva.musicstreaming.catalog.domain.repository.ArtistRepository;
 import com.jeeva.musicstreaming.catalog.dto.CreateAlbumRequest;
 import com.jeeva.musicstreaming.catalog.dto.CreateAlbumResponse;
+import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
 import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -43,5 +47,18 @@ public class AlbumService {
                 savedAlbum.getArtistIds(),
                 savedAlbum.getStatus()
         );
+    }
+
+
+    public void publishAlbum(UUID albumId) {
+        log.info("Publish Album requested. albumId={}", albumId);
+
+        Album album = albumRepository.findById(albumId)
+                .orElseThrow(() -> new AlbumNotFoundException(albumId));
+        album.publish();
+        log.info("Album published successfully. albumId={}",
+                album.getAlbumId());
+
+        albumRepository.save(album);
     }
 }
