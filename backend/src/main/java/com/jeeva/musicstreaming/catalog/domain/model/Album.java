@@ -1,23 +1,65 @@
 package com.jeeva.musicstreaming.catalog.domain.model;
 
+import com.jeeva.musicstreaming.catalog.domain.enums.AlbumStatus;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 public class Album {
-    UUID albumId;
-    String name;
+    private final UUID albumId;
+    private String name;
     private final List<UUID> songIds;
+    private final List<UUID> artistIds;
+    private AlbumStatus status;
 
-    Album(String name, List<UUID> songIds) {
+
+    public Album(
+            String name,
+            List<UUID> artistIds
+    ) {
         this.albumId = UUID.randomUUID();
         this.name = name;
-        this.songIds = new ArrayList<>(songIds);
+        this.artistIds = new ArrayList<>(artistIds);
+        this.songIds = new ArrayList<>();
+        this.status = AlbumStatus.DRAFT;
     }
 
-    Album(UUID albumId, String name, List<UUID> songIds) {
+    public Album(
+            UUID albumId,
+            String name,
+            List<UUID> songIds,
+            List<UUID> artistIds,
+            AlbumStatus status) {
         this.albumId = albumId;
         this.name = name;
         this.songIds = new ArrayList<>(songIds);
+        this.artistIds = new ArrayList<>(artistIds);
+        this.status = status;
+    }
+
+
+    public List<UUID> getArtistIds() {
+        return List.copyOf(artistIds);
+    }
+
+    public UUID getAlbumId() {
+        return albumId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<UUID> getSongIds() {
+        return List.copyOf(songIds);
+    }
+
+    public AlbumStatus getStatus() {
+        return status;
+    }
+
+    public void addSong(UUID songId) {
+        this.songIds.add(songId);
     }
 }

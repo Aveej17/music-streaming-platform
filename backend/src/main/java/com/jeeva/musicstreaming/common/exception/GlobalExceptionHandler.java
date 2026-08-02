@@ -1,5 +1,8 @@
 package com.jeeva.musicstreaming.common.exception;
 
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
+import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
 import com.jeeva.musicstreaming.common.exception.enums.ErrorCode;
 import com.jeeva.musicstreaming.identity.exception.EmailAlreadyExistsException;
 import com.jeeva.musicstreaming.identity.exception.InvalidCredentialsException;
@@ -10,11 +13,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -95,6 +101,31 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> handleMethodArgumentTypeMismatch(
+            MethodArgumentTypeMismatchException ex,
+            HttpServletRequest request) {
+
+        if (UUID.class.equals(ex.getRequiredType())) {
+
+            log.warn("Invalid UUID supplied. value={}", ex.getValue());
+
+            ApiError error = new ApiError(
+                    Instant.now(),
+                    HttpStatus.BAD_REQUEST.value(),
+                    ErrorCode.INVALID_UUID,
+                    "Invalid UUID: " + ex.getValue(),
+                    request.getRequestURI()
+            );
+
+            return ResponseEntity
+                    .badRequest()
+                    .body(error);
+        }
+
+        throw ex;
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidationException(
             MethodArgumentNotValidException ex,
@@ -113,6 +144,79 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 ErrorCode.VALIDATION_FAILED,
                 message,
+                request
+        );
+    }
+
+    @ExceptionHandler(ArtistNotFoundException.class)
+    public ResponseEntity<ApiError> handleArtistNotFound(
+            ArtistNotFoundException ex,
+            HttpServletRequest request) {
+
+        log.warn("Artist not found.", ex);
+
+        ApiError error = new ApiError(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                ErrorCode.ARTIST_NOT_FOUND,
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(error);
+    }
+
+    @ExceptionHandler(AlbumNotFoundException.class)
+    public ResponseEntity<ApiError> handleArtistNotFound(
+            AlbumNotFoundException ex,
+            HttpServletRequest request) {
+
+        log.warn("Album not found.", ex);
+
+        ApiError error = new ApiError(
+                Instant.now(),
+                HttpStatus.NOT_FOUND.value(),
+                ErrorCode.ALBUM_NOT_FOUND,
+                ex.getMessage(),
+                request.getRequestURI()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(error);
+    }
+
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> handleHttpMessageNotReadable(
+            HttpMessageNotReadableException ex,
+            HttpServletRequest request) {
+
+        Throwable cause = ex.getMostSpecificCause();
+
+        if (cause instanceof InvalidFormatException invalidFormatException &&
+                UUID.class.equals(invalidFormatException.getTargetType())) {
+
+            String field = invalidFormatException.getPath().isEmpty()
+                    ? "unknown"
+                    : invalidFormatException.getPath().get(0).getFieldName();
+
+            return buildError(
+                    HttpStatus.BAD_REQUEST,
+                    ErrorCode.INVALID_UUID,
+                    field + " contains an invalid UUID.",
+                    request
+            );
+        }
+
+        log.warn("Malformed request body.", ex);
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.VALIDATION_FAILED,
+                "Malformed request body.",
                 request
         );
     }

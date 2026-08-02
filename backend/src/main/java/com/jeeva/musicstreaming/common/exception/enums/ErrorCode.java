@@ -16,5 +16,11 @@ public enum ErrorCode {
 
     UNAUTHORIZED,
 
-    ACCESS_DENIED
+    ACCESS_DENIED,
+
+    ARTIST_NOT_FOUND,
+
+    ALBUM_NOT_FOUND,
+
+    INVALID_UUID
 }

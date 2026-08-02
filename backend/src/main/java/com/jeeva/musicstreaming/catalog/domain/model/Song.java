@@ -11,9 +11,9 @@ public class Song {
 
     private String title;
 
-    private Duration duration;
+    private Integer durationInSeconds;
 
-    private String streamUrl;
+    private String audioUrl;
 
     private UUID albumId;
 
@@ -24,15 +24,15 @@ public class Song {
      */
     public Song(
             String title,
-            Duration duration,
+            int durationInSeconds,
             String streamUrl,
             UUID albumId,
             List<UUID> artistIds) {
 
         this.songId = UUID.randomUUID();
         this.title = title;
-        this.duration = duration;
-        this.streamUrl = streamUrl;
+        this.durationInSeconds = durationInSeconds;
+        this.audioUrl = streamUrl;
         this.albumId = albumId;
         this.artistIds = new ArrayList<>(artistIds);
     }
@@ -43,15 +43,15 @@ public class Song {
     public Song(
             UUID songId,
             String title,
-            Duration duration,
-            String streamUrl,
+            int  durationInSeconds,
+            String audioUrl,
             UUID albumId,
             List<UUID> artistIds) {
 
         this.songId = songId;
         this.title = title;
-        this.duration = duration;
-        this.streamUrl = streamUrl;
+        this.durationInSeconds = durationInSeconds;
+        this.audioUrl = audioUrl;
         this.albumId = albumId;
         this.artistIds = new ArrayList<>(artistIds);
     }
@@ -64,11 +64,11 @@ public class Song {
         return title;
     }
 
-    public Duration getDuration() {
-        return duration;
+    public int getDuration() {
+        return durationInSeconds;
     }
 
-    public String getStreamUrl() { return streamUrl; }
+    public String getStreamUrl() { return audioUrl; }
 
     public UUID getAlbumId() {
         return albumId;
@@ -84,5 +84,13 @@ public class Song {
 
     public void removeArtist(UUID artistId) {
         artistIds.remove(artistId);
+    }
+
+    public Integer getDurationInSeconds() {
+        return  durationInSeconds;
+    }
+
+    public String getAudioUrl() {
+        return audioUrl;
     }
 }
