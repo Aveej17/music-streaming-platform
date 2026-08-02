@@ -11,8 +11,6 @@ public record AddSongResponse(
 
         Integer durationInSeconds,
 
-        String audioUrl,
-
         UUID albumId,
 
         List<UUID> artistIds

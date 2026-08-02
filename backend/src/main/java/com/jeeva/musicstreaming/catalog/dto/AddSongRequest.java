@@ -3,6 +3,7 @@ package com.jeeva.musicstreaming.catalog.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.UUID;
@@ -15,11 +16,11 @@ public record AddSongRequest(
         @NotNull
         Integer durationInSeconds,
 
-        @NotBlank
-        String audioUrl,
-
         @NotEmpty
-        List<UUID> artistIds
+        List<UUID> artistIds,
+
+        @NotNull
+        MultipartFile file
 
 ) {
 }

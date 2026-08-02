@@ -141,7 +141,17 @@
             <artifactId>jackson-databind</artifactId>
             <version>2.21.2</version>
         </dependency>
-    </dependencies>
+		<dependency>
+			<groupId>software.amazon.awssdk</groupId>
+			<artifactId>s3</artifactId>
+			<version>2.21.0</version> <!-- Or latest stable -->
+		</dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.18.0</version>
+		</dependency>
+	</dependencies>
 
 	<build>
 		<plugins>

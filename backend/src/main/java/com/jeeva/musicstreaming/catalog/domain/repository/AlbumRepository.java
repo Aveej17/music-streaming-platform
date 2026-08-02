@@ -13,4 +13,6 @@ public interface AlbumRepository {
     Optional<Album> findById(UUID albumId);
     List<Album> searchPublishedByName(String query);
     Page<Album> findVisibleAlbums(Pageable pageable);
+    List<Album> findVisibleByArtistId(UUID artistId);
+    Optional<Album> findPublishedById(UUID albumId);
 }

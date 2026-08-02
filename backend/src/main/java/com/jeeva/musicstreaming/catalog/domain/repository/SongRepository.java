@@ -17,4 +17,6 @@ public interface SongRepository {
     List<Song> searchPublishedByTitle(String query);
 
     Page<Song> findVisibleSongs(Pageable pageable);
+    List<Song> findByAlbumId(UUID albumId);
+    Optional<Song> findVisibleById(UUID songId);
 }

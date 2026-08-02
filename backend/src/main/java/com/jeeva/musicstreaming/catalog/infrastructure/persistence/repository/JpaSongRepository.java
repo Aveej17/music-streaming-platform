@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface JpaSongRepository extends JpaRepository<SongEntity, UUID> {
@@ -33,4 +34,16 @@ public interface JpaSongRepository extends JpaRepository<SongEntity, UUID> {
     WHERE a.status = 'PUBLISHED'
 """)
     Page<SongEntity> findVisibleSongs(Pageable pageable);
+
+    List<SongEntity> findByAlbumId(UUID albumId);
+
+    @Query("""
+    SELECT s
+    FROM SongEntity s
+    JOIN AlbumEntity a
+        ON s.albumId = a.albumId
+    WHERE s.songId = :songId
+      AND a.status = 'PUBLISHED'
+""")
+    Optional<SongEntity> findVisibleById(UUID songId);
 }

@@ -83,4 +83,26 @@ public class SongRepositoryImpl implements SongRepository {
                 .findVisibleSongs(pageable)
                 .map(mapper::toDomain);
     }
+
+    @Override
+    public List<Song> findByAlbumId(UUID albumId) {
+
+        log.debug("Finding songs by albumId={}", albumId);
+
+        return jpaSongRepository
+                .findByAlbumId(albumId)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public Optional<Song> findVisibleById(UUID songId) {
+
+        log.debug("Finding visible song. songId={}", songId);
+
+        return jpaSongRepository
+                .findVisibleById(songId)
+                .map(mapper::toDomain);
+    }
 }

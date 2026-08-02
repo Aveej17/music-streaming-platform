@@ -1,14 +1,16 @@
 package com.jeeva.musicstreaming.common.exception;
 
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import com.jeeva.musicstreaming.catalog.exception.AlbumCannotBePublishedException;
-import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
-import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
+import com.jeeva.musicstreaming.catalog.exception.*;
+import com.jeeva.musicstreaming.storage.exception.EmptyFileException;
+import com.jeeva.musicstreaming.storage.exception.FileTooLargeException;
+import com.jeeva.musicstreaming.storage.exception.StorageException;
 import com.jeeva.musicstreaming.common.exception.enums.ErrorCode;
 import com.jeeva.musicstreaming.identity.exception.EmailAlreadyExistsException;
 import com.jeeva.musicstreaming.identity.exception.InvalidCredentialsException;
 import com.jeeva.musicstreaming.identity.exception.InvalidEmailException;
 import com.jeeva.musicstreaming.identity.exception.WeakPasswordException;
+import com.jeeva.musicstreaming.storage.exception.UnsupportedAudioFormatException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -217,6 +219,78 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(SongNotFoundException.class)
+    public ResponseEntity<ApiError> handleInvalidSortField(
+            SongNotFoundException ex,
+            HttpServletRequest request) {
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.SONG_NOT_FOUND,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(StorageException.class)
+    public ResponseEntity<ApiError> handleStorageException(
+            StorageException ex,
+            HttpServletRequest request) {
+
+        log.error("Storage operation failed.", ex);
+
+        return buildError(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                ErrorCode.FILE_UPLOAD_FAILED,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(EmptyFileException.class)
+    public ResponseEntity<ApiError> handleEmptyFile(
+            EmptyFileException ex,
+            HttpServletRequest request) {
+
+        log.warn("Empty file upload attempted.");
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.EMPTY_FILE,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(FileTooLargeException.class)
+    public ResponseEntity<ApiError> handleFileTooLarge(
+            FileTooLargeException ex,
+            HttpServletRequest request) {
+
+        log.warn("File size exceeds maximum limit.");
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.FILE_TOO_LARGE,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(UnsupportedAudioFormatException.class)
+    public ResponseEntity<ApiError> handleFileTooLarge(
+            UnsupportedAudioFormatException ex,
+            HttpServletRequest request) {
+
+        log.warn("UnsupportedAudioFormat file provided");
+
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                ErrorCode.UNSUPPORTED_AUDIO_FORMAT,
+                ex.getMessage(),
+                request
+        );
+    }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleHttpMessageNotReadable(

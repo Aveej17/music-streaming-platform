@@ -1,13 +1,20 @@
 package com.jeeva.musicstreaming.catalog.application;
 
 import com.jeeva.musicstreaming.catalog.application.services.CatalogQueryService;
+import com.jeeva.musicstreaming.catalog.domain.model.Album;
+import com.jeeva.musicstreaming.catalog.domain.model.Artist;
+import com.jeeva.musicstreaming.catalog.domain.model.Song;
 import com.jeeva.musicstreaming.catalog.domain.repository.AlbumRepository;
 import com.jeeva.musicstreaming.catalog.domain.repository.ArtistRepository;
 import com.jeeva.musicstreaming.catalog.domain.repository.SongRepository;
+import com.jeeva.musicstreaming.catalog.dto.details.*;
 import com.jeeva.musicstreaming.catalog.dto.search.*;
 import com.jeeva.musicstreaming.catalog.dto.summary.AlbumSummaryResponse;
 import com.jeeva.musicstreaming.catalog.dto.summary.ArtistSummaryResponse;
 import com.jeeva.musicstreaming.catalog.dto.summary.SongSummaryResponse;
+import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
+import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
+import com.jeeva.musicstreaming.catalog.exception.SongNotFoundException;
 import com.jeeva.musicstreaming.common.validation.AllowedSortFields;
 import com.jeeva.musicstreaming.common.validation.PageableValidator;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +25,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Slf4j
 @Service
@@ -129,5 +137,74 @@ public class CatalogQueryServiceImpl
                         song.getAlbumId(),
                         song.getArtistIds()
                 ));
+    }
+
+    @Override
+    public ArtistDetailsResponse getArtist(UUID artistId) {
+
+        log.info("Artist details requested. artistId={}", artistId);
+
+        Artist artist = artistRepository.findById(artistId)
+                .orElseThrow(() -> new ArtistNotFoundException(artistId));
+
+        List<ArtistAlbumResponse> albums = albumRepository
+                .findVisibleByArtistId(artistId)
+                .stream()
+                .map(album -> new ArtistAlbumResponse(
+                        album.getAlbumId(),
+                        album.getName()
+                ))
+                .toList();
+
+        return new ArtistDetailsResponse(
+                artist.getArtistId(),
+                artist.getName(),
+                artist.getRoles(),
+                albums
+        );
+    }
+
+    @Override
+    public AlbumDetailsResponse getAlbum(UUID albumId) {
+
+        log.info("Album details requested. albumId={}", albumId);
+
+        Album album = albumRepository.findPublishedById(albumId)
+                .orElseThrow(() -> new AlbumNotFoundException(albumId));
+
+        List<AlbumSongResponse> songs = songRepository
+                .findByAlbumId(albumId)
+                .stream()
+                .map(song -> new AlbumSongResponse(
+                        song.getSongId(),
+                        song.getTitle(),
+                        song.getDurationInSeconds()
+                ))
+                .toList();
+
+        return new AlbumDetailsResponse(
+                album.getAlbumId(),
+                album.getName(),
+                album.getStatus(),
+                album.getArtistIds(),
+                songs
+        );
+    }
+
+    @Override
+    public SongDetailsResponse getSong(UUID songId) {
+
+        log.info("Song details requested. songId={}", songId);
+
+        Song song = songRepository.findVisibleById(songId)
+                .orElseThrow(() -> new SongNotFoundException(songId));
+
+        return new SongDetailsResponse(
+                song.getSongId(),
+                song.getTitle(),
+                song.getDurationInSeconds(),
+                song.getAlbumId(),
+                song.getArtistIds()
+        );
     }
 }

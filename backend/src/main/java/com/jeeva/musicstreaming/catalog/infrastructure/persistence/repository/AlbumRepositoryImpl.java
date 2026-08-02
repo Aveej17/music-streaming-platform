@@ -70,4 +70,32 @@ public class AlbumRepositoryImpl implements AlbumRepository {
         return jpaAlbumRepository.findByStatus(AlbumStatus.PUBLISHED, pageable)
                 .map(mapper::toDomain);
     }
+
+    @Override
+    public List<Album> findVisibleByArtistId(UUID artistId) {
+
+        log.debug("Finding published albums for artistId={}", artistId);
+
+        return jpaAlbumRepository
+                .findByArtistIdsContainingAndStatus(
+                        artistId,
+                        AlbumStatus.PUBLISHED
+                )
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public Optional<Album> findPublishedById(UUID albumId) {
+
+        log.debug("Finding published album. albumId={}", albumId);
+
+        return jpaAlbumRepository
+                .findByAlbumIdAndStatus(
+                        albumId,
+                        AlbumStatus.PUBLISHED
+                )
+                .map(mapper::toDomain);
+    }
 }

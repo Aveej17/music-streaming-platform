@@ -9,6 +9,8 @@ import com.jeeva.musicstreaming.catalog.dto.AddSongRequest;
 import com.jeeva.musicstreaming.catalog.dto.AddSongResponse;
 import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
 import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
+import com.jeeva.musicstreaming.storage.dto.UploadResult;
+import com.jeeva.musicstreaming.storage.service.StorageService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +28,7 @@ public class SongService {
     private final SongRepository songRepository;
     private final AlbumRepository albumRepository;
     private final ArtistRepository artistRepository;
+    private final StorageService storageService;
 
     public AddSongResponse addSong(
             UUID albumId,
@@ -40,10 +43,14 @@ public class SongService {
 
         validateArtists(request.artistIds());
 
+        UploadResult upload = storageService.uploadAudio(
+                request.file()
+        );
+
         Song song = new Song(
                 request.title(),
                 request.durationInSeconds(),
-                request.audioUrl(),
+                upload.objectKey(),
                 albumId,
                 request.artistIds()
         );
@@ -61,7 +68,6 @@ public class SongService {
                 savedSong.getSongId(),
                 savedSong.getTitle(),
                 savedSong.getDurationInSeconds(),
-                savedSong.getAudioUrl(),
                 savedSong.getAlbumId(),
                 savedSong.getArtistIds()
         );
