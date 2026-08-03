@@ -1,6 +1,7 @@
 package com.jeeva.musicstreaming.catalog.dto.details;
 
 import com.jeeva.musicstreaming.catalog.domain.enums.AlbumStatus;
+import com.jeeva.musicstreaming.catalog.dto.summary.AlbumArtistResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -13,7 +14,7 @@ public record AlbumDetailsResponse(
 
         AlbumStatus status,
 
-        List<UUID> artistIds,
+        List<AlbumArtistResponse> albumArtistResponse,
 
         List<AlbumSongResponse> songs
 

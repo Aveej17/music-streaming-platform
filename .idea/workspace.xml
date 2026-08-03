@@ -5,43 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23e83a3d-bda6-47c1-941b-df021ab4b180" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Docs/api/consumer-api-summary.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Docs/progress/day-05.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/AlbumDetailsResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/AlbumSongResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/ArtistAlbumResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/ArtistDetailsResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/SongDetailsResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/exception/SongNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/config/StorageConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/config/StorageProperties.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/dto/UploadResult.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/exception/EmptyFileException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/exception/FileTooLargeException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/exception/StorageException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/exception/UnsupportedAudioFormatException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/service/CloudflareR2StorageService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/storage/service/StorageService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Docs/FrontEnd-Design-v1.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Docs/progress/day-06.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/summary/AlbumArtistResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/AuthApi.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/axiosClient.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/catalogApi.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/setup-react-structure.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/utils/logger.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Docs/progress/day-05.md" beforeDir="false" afterPath="$PROJECT_DIR$/Docs/progress/day-05.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/SongService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/SongService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/services/CatalogQueryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/services/CatalogQueryService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/CatalogController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/CatalogController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/SongController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/SongController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/AlbumRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/AlbumRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/SongRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/repository/SongRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/AddSongResponse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/AlbumRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/AlbumRepositoryImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaAlbumRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaAlbumRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaSongRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/JpaSongRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/SongRepositoryImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/infrastructure/persistence/repository/SongRepositoryImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/enums/ErrorCode.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/enums/ErrorCode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/AlbumDetailsResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/details/AlbumDetailsResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/SecurityConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gitcommit.bat" beforeDir="false" afterPath="$PROJECT_DIR$/gitcommit.bat" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +36,7 @@
         <option value="Enum" />
         <option value="Interface" />
         <option value="Class" />
+        <option value="JavaScript File" />
       </list>
     </option>
   </component>
@@ -79,27 +62,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.BackendApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ide.FileNotInSourceRootChecker.no.check&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/music-streaming-platform&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.BackendApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "I do mind",
+    "Spring Boot.BackendApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ide.FileNotInSourceRootChecker.no.check": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/music-streaming-platform",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="com.jeeva.musicstreaming.identity.security" />

@@ -9,6 +9,7 @@ import com.jeeva.musicstreaming.catalog.domain.repository.ArtistRepository;
 import com.jeeva.musicstreaming.catalog.domain.repository.SongRepository;
 import com.jeeva.musicstreaming.catalog.dto.details.*;
 import com.jeeva.musicstreaming.catalog.dto.search.*;
+import com.jeeva.musicstreaming.catalog.dto.summary.AlbumArtistResponse;
 import com.jeeva.musicstreaming.catalog.dto.summary.AlbumSummaryResponse;
 import com.jeeva.musicstreaming.catalog.dto.summary.ArtistSummaryResponse;
 import com.jeeva.musicstreaming.catalog.dto.summary.SongSummaryResponse;
@@ -105,6 +106,7 @@ public class CatalogQueryServiceImpl
                 pageable,
                 AllowedSortFields.ALBUM
         );
+
         log.info("Browse albums requested.");
 
         return albumRepository
@@ -172,6 +174,11 @@ public class CatalogQueryServiceImpl
         Album album = albumRepository.findPublishedById(albumId)
                 .orElseThrow(() -> new AlbumNotFoundException(albumId));
 
+        List<AlbumArtistResponse> artists = album.getArtistIds()
+                .stream()
+                .map(this::toAlbumArtistResponse)
+                .toList();
+
         List<AlbumSongResponse> songs = songRepository
                 .findByAlbumId(albumId)
                 .stream()
@@ -186,8 +193,19 @@ public class CatalogQueryServiceImpl
                 album.getAlbumId(),
                 album.getName(),
                 album.getStatus(),
-                album.getArtistIds(),
+                artists,
                 songs
+        );
+    }
+
+    private AlbumArtistResponse toAlbumArtistResponse(UUID artistId) {
+
+        Artist artist = artistRepository.findById(artistId)
+                .orElseThrow(() -> new ArtistNotFoundException(artistId));
+
+        return new AlbumArtistResponse(
+                artist.getArtistId(),
+                artist.getName()
         );
     }
 
