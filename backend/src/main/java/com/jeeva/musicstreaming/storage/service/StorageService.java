@@ -9,4 +9,6 @@ public interface StorageService {
     UploadResult uploadAudio(MultipartFile file);
 
     void delete(String objectKey);
+
+    String generateSignedUrl(String objectKey);
 }

@@ -9,6 +9,7 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 import java.net.URI;
 
@@ -52,5 +53,25 @@ public class StorageConfiguration {
         log.info("Cloudflare R2 S3Client initialized successfully.");
 
         return client;
+    }
+
+
+    @Bean
+    public S3Presigner s3Presigner() {
+
+        AwsBasicCredentials credentials = AwsBasicCredentials.create(
+                properties.getAccessKey(),
+                properties.getSecretKey()
+        );
+
+        return S3Presigner.builder()
+                .credentialsProvider(
+                        StaticCredentialsProvider.create(credentials)
+                )
+                .endpointOverride(
+                        URI.create(properties.getEndpoint())
+                )
+                .region(Region.US_EAST_1)
+                .build();
     }
 }

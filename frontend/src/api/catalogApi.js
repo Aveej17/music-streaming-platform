@@ -29,6 +29,11 @@ export async function getAlbum(albumId) {
     return response.data;
 }
 
-export const getSong = (songId) => {
-    return axiosClient.get(`/catalog/songs/${songId}`);
+export async function getSong(songId) {
+
+    const response = await axiosClient.get(
+    `/catalog/songs/${songId}`
+    );
+
+    return response.data;
 };

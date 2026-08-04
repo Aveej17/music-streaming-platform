@@ -8,15 +8,19 @@ import com.jeeva.musicstreaming.storage.dto.UploadResult;
 import com.jeeva.musicstreaming.storage.exception.UnsupportedAudioFormatException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.io.FilenameUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 
 
+import java.time.Duration;
 import java.util.Set;
 import java.util.UUID;
 
@@ -26,6 +30,7 @@ import java.util.UUID;
 public class CloudflareR2StorageService
         implements StorageService {
     private final S3Client s3Client;
+    private final S3Presigner s3Presigner;
     private final StorageProperties properties;
 
     private static final long MAX_SIZE = 25 * 1024 * 1024;
@@ -113,6 +118,31 @@ public class CloudflareR2StorageService
         s3Client.deleteObject(request);
 
         log.info("Deleted audio. key={}", objectKey);
+    }
+
+    @Override
+    public String generateSignedUrl(String objectKey) {
+
+        log.info("Generating signed URL. objectKey={}", objectKey);
+
+        GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+                .bucket(properties.getBucket())
+                .key(objectKey)
+                .build();
+
+        GetObjectPresignRequest presignRequest =
+                GetObjectPresignRequest.builder()
+                        .signatureDuration(Duration.ofMinutes(10))  // Assigns the expiry of 10 minutes for the V1
+                        .getObjectRequest(getObjectRequest)
+                        .build();
+
+        PresignedGetObjectRequest presignedRequest =
+                s3Presigner.presignGetObject(presignRequest);
+
+        log.info("Signed URL generated successfully.");
+
+        return presignedRequest.url().toString();
+
     }
 
     private String generateObjectKey(String originalFilename) {
