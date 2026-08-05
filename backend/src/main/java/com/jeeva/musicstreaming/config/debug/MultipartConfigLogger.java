@@ -3,7 +3,8 @@ package com.jeeva.musicstreaming.config.debug;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.servlet.autoconfigure.MultipartProperties;
+
+import org.springframework.boot.autoconfigure.web.servlet.MultipartProperties;
 import org.springframework.stereotype.Component;
 
 @Component

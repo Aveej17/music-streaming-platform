@@ -5,17 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23e83a3d-bda6-47c1-941b-df021ab4b180" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheKeyGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisCacheService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisConnectionLogger.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisSerializerConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Docs/adr/ADR-007-caching.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Docs/progress/day-08.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/common/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/debug/MultipartConfigLogger.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/debug/MultipartConfigLogger.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/identity/domain/model/Password.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/identity/domain/model/Password.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
     </list>
@@ -59,6 +57,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.BackendApplication.executor": "Run",
+    "Maven.backend [clean,compile].executor": "Run",
     "Maven.backend [clean].executor": "Run",
     "Maven.backend [dependency:tree,|,findstr...].executor": "Run",
     "Maven.backend [dependency:tree].executor": "Run",
@@ -92,10 +91,11 @@
   <component name="RunAnythingCache">
     <option name="myCommands">
       <command value="mvn dependency:tree | findstr spring-data-redis" />
-      <command value="mvn clean" />
       <command value="mvn dependency:tree" />
       <command value="mvn dependency:tree | findstr spring-boot" />
       <command value="mvnw dependency:tree" />
+      <command value="mvn clean" />
+      <command value="mvn clean compile" />
     </option>
   </component>
   <component name="RunManager">

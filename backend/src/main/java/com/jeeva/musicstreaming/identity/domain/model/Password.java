@@ -1,7 +1,7 @@
 package com.jeeva.musicstreaming.identity.domain.model;
 
 import com.jeeva.musicstreaming.identity.exception.WeakPasswordException;
-import org.jspecify.annotations.Nullable;
+
 
 import java.util.Objects;
 import java.util.regex.Pattern;
