@@ -8,6 +8,9 @@ import java.util.UUID;
 @Component
 public class CacheKeyGenerator {
 
+
+    private final VersionService versionService;
+
     private static final String ARTIST_DETAILS = "artist:details:";
     private static final String ALBUM_DETAILS = "album:details:";
     private static final String SONG_DETAILS = "song:details:";
@@ -18,8 +21,20 @@ public class CacheKeyGenerator {
     private static final String BROWSE_ALBUMS = "catalog:browse:albums:";
     private static final String BROWSE_SONGS = "catalog:browse:songs:";
 
+    public CacheKeyGenerator(VersionService versionService) {
+        this.versionService = versionService;
+    }
+
     public String artistDetails(UUID artistId) {
-        return ARTIST_DETAILS + artistId;
+
+        long version =
+                versionService.getArtistVersion(artistId);
+
+        return "artist:"
+                + artistId
+                + ":v"
+                + version
+                + ":details";
     }
 
     public String albumDetails(UUID albumId) {

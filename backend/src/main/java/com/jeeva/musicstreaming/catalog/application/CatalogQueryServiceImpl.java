@@ -52,62 +52,53 @@ public class CatalogQueryServiceImpl
 
         String cacheKey = cacheKeyGenerator.search(query);
 
-        Optional<SearchResponse> cached =
-                cacheService.get(cacheKey, SearchResponse.class);
-
-        if (cached.isPresent()) {
-            log.info("Returning search results from cache. query={}", query);
-            return cached.get();
-        }
-
-        log.info("Cache miss. Searching database. query={}", query);
-
-        List<ArtistSearchResponse> artists = artistRepository
-                .searchByName(query)
-                .stream()
-                .map(artist -> new ArtistSearchResponse(
-                        artist.getArtistId(),
-                        artist.getName()
-                ))
-                .toList();
-
-        List<AlbumSearchResponse> albums = albumRepository
-                .searchPublishedByName(query)
-                .stream()
-                .map(album -> new AlbumSearchResponse(
-                        album.getAlbumId(),
-                        album.getName(),
-                        album.getArtistIds()
-                ))
-                .toList();
-
-        List<SongSearchResponse> songs = songRepository
-                .searchPublishedByTitle(query)
-                .stream()
-                .map(song -> new SongSearchResponse(
-                        song.getSongId(),
-                        song.getTitle(),
-                        song.getDurationInSeconds(),
-                        song.getAlbumId()
-                ))
-                .toList();
-
-        SearchResponse response = new SearchResponse(
-                artists,
-                albums,
-                songs
-        );
-
-        cacheService.put(
+        return cacheService.getOrLoad(
                 cacheKey,
-                response,
-                CacheConstants.SEARCH_TTL
-        );
+                SearchResponse.class,
+                CacheConstants.SEARCH_TTL,
+                () -> {
 
-        return response;
+                    List<ArtistSearchResponse> artists = artistRepository
+                            .searchByName(query)
+                            .stream()
+                            .map(artist -> new ArtistSearchResponse(
+                                    artist.getArtistId(),
+                                    artist.getName()
+                            ))
+                            .toList();
+
+                    List<AlbumSearchResponse> albums = albumRepository
+                            .searchPublishedByName(query)
+                            .stream()
+                            .map(album -> new AlbumSearchResponse(
+                                    album.getAlbumId(),
+                                    album.getName(),
+                                    album.getArtistIds()
+                            ))
+                            .toList();
+
+                    List<SongSearchResponse> songs = songRepository
+                            .searchPublishedByTitle(query)
+                            .stream()
+                            .map(song -> new SongSearchResponse(
+                                    song.getSongId(),
+                                    song.getTitle(),
+                                    song.getDurationInSeconds(),
+                                    song.getAlbumId()
+                            ))
+                            .toList();
+
+                    return new SearchResponse(
+                            artists,
+                            albums,
+                            songs
+                    );
+                }
+        );
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public Page<ArtistSummaryResponse> browseArtists(Pageable pageable) {
 
         PageableValidator.validateSortFields(
@@ -117,16 +108,37 @@ public class CatalogQueryServiceImpl
 
         log.info("Browse artists requested.");
 
-        return artistRepository
-                .findAll(pageable)
-                .map(artist -> new ArtistSummaryResponse(
-                        artist.getArtistId(),
-                        artist.getName(),
-                        artist.getRoles()
-                ));
+        String cacheKey = cacheKeyGenerator.browseArtists(pageable);
+
+        Optional<?> cached = cacheService.get(cacheKey, Page.class);
+
+        if (cached.isPresent()) {
+            log.info("Returning artists page from cache.");
+            return (Page<ArtistSummaryResponse>) cached.get();
+        }
+
+        log.info("Cache miss. Loading artists page from database.");
+
+        Page<ArtistSummaryResponse> response =
+                artistRepository
+                        .findAll(pageable)
+                        .map(artist -> new ArtistSummaryResponse(
+                                artist.getArtistId(),
+                                artist.getName(),
+                                artist.getRoles()
+                        ));
+
+        cacheService.put(
+                cacheKey,
+                response,
+                CacheConstants.BROWSE_ARTISTS_TTL
+        );
+
+        return response;
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public Page<AlbumSummaryResponse> browseAlbums(Pageable pageable) {
 
         PageableValidator.validateSortFields(
@@ -136,18 +148,39 @@ public class CatalogQueryServiceImpl
 
         log.info("Browse albums requested.");
 
-        return albumRepository
-                .findVisibleAlbums(pageable)
-                .map(album -> new AlbumSummaryResponse(
-                        album.getAlbumId(),
-                        album.getName(),
-                        album.getStatus(),
-                        album.getArtistIds(),
-                        album.getSongIds().size()
-                ));
+        String cacheKey = cacheKeyGenerator.browseAlbums(pageable);
+
+        Optional<?> cached = cacheService.get(cacheKey, Page.class);
+
+        if (cached.isPresent()) {
+            log.info("Returning albums page from cache.");
+            return (Page<AlbumSummaryResponse>) cached.get();
+        }
+
+        log.info("Cache miss. Loading albums page from database.");
+
+        Page<AlbumSummaryResponse> response =
+                albumRepository
+                        .findVisibleAlbums(pageable)
+                        .map(album -> new AlbumSummaryResponse(
+                                album.getAlbumId(),
+                                album.getName(),
+                                album.getStatus(),
+                                album.getArtistIds(),
+                                album.getSongIds().size()
+                        ));
+
+        cacheService.put(
+                cacheKey,
+                response,
+                CacheConstants.BROWSE_ALBUMS_TTL
+        );
+
+        return response;
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public Page<SongSummaryResponse> browseSongs(Pageable pageable) {
 
         PageableValidator.validateSortFields(
@@ -157,15 +190,35 @@ public class CatalogQueryServiceImpl
 
         log.info("Browse songs requested.");
 
-        return songRepository
-                .findVisibleSongs(pageable)
-                .map(song -> new SongSummaryResponse(
-                        song.getSongId(),
-                        song.getTitle(),
-                        song.getDurationInSeconds(),
-                        song.getAlbumId(),
-                        song.getArtistIds()
-                ));
+        String cacheKey = cacheKeyGenerator.browseSongs(pageable);
+
+        Optional<?> cached = cacheService.get(cacheKey, Page.class);
+
+        if (cached.isPresent()) {
+            log.info("Returning songs page from cache.");
+            return (Page<SongSummaryResponse>) cached.get();
+        }
+
+        log.info("Cache miss. Loading songs page from database.");
+
+        Page<SongSummaryResponse> response =
+                songRepository
+                        .findVisibleSongs(pageable)
+                        .map(song -> new SongSummaryResponse(
+                                song.getSongId(),
+                                song.getTitle(),
+                                song.getDurationInSeconds(),
+                                song.getAlbumId(),
+                                song.getArtistIds()
+                        ));
+
+        cacheService.put(
+                cacheKey,
+                response,
+                CacheConstants.BROWSE_SONGS_TTL
+        );
+
+        return response;
     }
 
     @Override
@@ -175,42 +228,32 @@ public class CatalogQueryServiceImpl
 
         String cacheKey = cacheKeyGenerator.artistDetails(artistId);
 
-        Optional<ArtistDetailsResponse> cachedArtist =
-                cacheService.get(cacheKey, ArtistDetailsResponse.class);
-
-        if (cachedArtist.isPresent()) {
-            log.info("Returning artist details from cache. artistId={}", artistId);
-            return cachedArtist.get();
-        }
-
-        log.info("Cache miss. Loading artist from database. artistId={}", artistId);
-
-        Artist artist = artistRepository.findById(artistId)
-                .orElseThrow(() -> new ArtistNotFoundException(artistId));
-
-        List<ArtistAlbumResponse> albums = albumRepository
-                .findVisibleByArtistId(artistId)
-                .stream()
-                .map(album -> new ArtistAlbumResponse(
-                        album.getAlbumId(),
-                        album.getName()
-                ))
-                .toList();
-
-        ArtistDetailsResponse response = new ArtistDetailsResponse(
-                artist.getArtistId(),
-                artist.getName(),
-                artist.getRoles(),
-                albums
-        );
-
-        cacheService.put(
+        return cacheService.getOrLoad(
                 cacheKey,
-                response,
-                CacheConstants.ARTIST_DETAILS_TTL
-        );
+                ArtistDetailsResponse.class,
+                CacheConstants.ARTIST_DETAILS_TTL,
+                () -> {
 
-        return response;
+                    Artist artist = artistRepository.findById(artistId)
+                            .orElseThrow(() -> new ArtistNotFoundException(artistId));
+
+                    List<ArtistAlbumResponse> albums = albumRepository
+                            .findVisibleByArtistId(artistId)
+                            .stream()
+                            .map(album -> new ArtistAlbumResponse(
+                                    album.getAlbumId(),
+                                    album.getName()
+                            ))
+                            .toList();
+
+                    return new ArtistDetailsResponse(
+                            artist.getArtistId(),
+                            artist.getName(),
+                            artist.getRoles(),
+                            albums
+                    );
+                }
+        );
     }
 
     @Override
@@ -220,49 +263,39 @@ public class CatalogQueryServiceImpl
 
         String cacheKey = cacheKeyGenerator.albumDetails(albumId);
 
-        Optional<AlbumDetailsResponse> cachedAlbum =
-                cacheService.get(cacheKey, AlbumDetailsResponse.class);
-
-        if (cachedAlbum.isPresent()) {
-            log.info("Returning album details from cache. albumId={}", albumId);
-            return cachedAlbum.get();
-        }
-
-        log.info("Cache miss. Loading album from database. albumId={}", albumId);
-
-        Album album = albumRepository.findPublishedById(albumId)
-                .orElseThrow(() -> new AlbumNotFoundException(albumId));
-
-        List<AlbumArtistResponse> artists = album.getArtistIds()
-                .stream()
-                .map(this::toAlbumArtistResponse)
-                .toList();
-
-        List<AlbumSongResponse> songs = songRepository
-                .findByAlbumId(albumId)
-                .stream()
-                .map(song -> new AlbumSongResponse(
-                        song.getSongId(),
-                        song.getTitle(),
-                        song.getDurationInSeconds()
-                ))
-                .toList();
-
-        AlbumDetailsResponse response = new AlbumDetailsResponse(
-                album.getAlbumId(),
-                album.getName(),
-                album.getStatus(),
-                artists,
-                songs
-        );
-
-        cacheService.put(
+        return cacheService.getOrLoad(
                 cacheKey,
-                response,
-                CacheConstants.ALBUM_DETAILS_TTL
-        );
+                AlbumDetailsResponse.class,
+                CacheConstants.ALBUM_DETAILS_TTL,
+                () -> {
 
-        return response;
+                    Album album = albumRepository.findPublishedById(albumId)
+                            .orElseThrow(() -> new AlbumNotFoundException(albumId));
+
+                    List<AlbumArtistResponse> artists = album.getArtistIds()
+                            .stream()
+                            .map(this::toAlbumArtistResponse)
+                            .toList();
+
+                    List<AlbumSongResponse> songs = songRepository
+                            .findByAlbumId(albumId)
+                            .stream()
+                            .map(song -> new AlbumSongResponse(
+                                    song.getSongId(),
+                                    song.getTitle(),
+                                    song.getDurationInSeconds()
+                            ))
+                            .toList();
+
+                    return new AlbumDetailsResponse(
+                            album.getAlbumId(),
+                            album.getName(),
+                            album.getStatus(),
+                            artists,
+                            songs
+                    );
+                }
+        );
     }
 
     private AlbumArtistResponse toAlbumArtistResponse(UUID artistId) {
@@ -283,33 +316,23 @@ public class CatalogQueryServiceImpl
 
         String cacheKey = cacheKeyGenerator.songDetails(songId);
 
-        Optional<SongDetailsResponse> cachedSong =
-                cacheService.get(cacheKey, SongDetailsResponse.class);
-
-        if (cachedSong.isPresent()) {
-            log.info("Returning song details from cache. songId={}", songId);
-            return cachedSong.get();
-        }
-
-        log.info("Cache miss. Loading song from database. songId={}", songId);
-
-        Song song = songRepository.findVisibleById(songId)
-                .orElseThrow(() -> new SongNotFoundException(songId));
-
-        SongDetailsResponse response = new SongDetailsResponse(
-                song.getSongId(),
-                song.getTitle(),
-                song.getDurationInSeconds(),
-                song.getAlbumId(),
-                song.getArtistIds()
-        );
-
-        cacheService.put(
+        return cacheService.getOrLoad(
                 cacheKey,
-                response,
-                CacheConstants.SONG_DETAILS_TTL
-        );
+                SongDetailsResponse.class,
+                CacheConstants.SONG_DETAILS_TTL,
+                () -> {
 
-        return response;
+                    Song song = songRepository.findVisibleById(songId)
+                            .orElseThrow(() -> new SongNotFoundException(songId));
+
+                    return new SongDetailsResponse(
+                            song.getSongId(),
+                            song.getTitle(),
+                            song.getDurationInSeconds(),
+                            song.getAlbumId(),
+                            song.getArtistIds()
+                    );
+                }
+        );
     }
 }

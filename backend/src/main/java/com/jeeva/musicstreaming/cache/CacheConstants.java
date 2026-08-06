@@ -15,6 +15,12 @@ public final class CacheConstants {
 
     public static final Duration SEARCH_TTL = Duration.ofMinutes(2);
 
-    public static final Duration BROWSE_TTL = Duration.ofMinutes(2);
+    public static final Duration BROWSE_ARTISTS_TTL = Duration.ofMinutes(2);
 
+    public static final Duration BROWSE_ALBUMS_TTL = Duration.ofMinutes(2);
+
+    public static final Duration BROWSE_SONGS_TTL = Duration.ofMinutes(2);
+
+    public static final Duration REFRESH_THRESHOLD =
+            Duration.ofMinutes(3);
 }

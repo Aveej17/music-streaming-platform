@@ -2,6 +2,7 @@ package com.jeeva.musicstreaming.cache;
 
 import java.time.Duration;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public interface CacheService {
 
@@ -18,6 +19,23 @@ public interface CacheService {
 
     void evict(
             String key
+    );
+
+    <T> T getOrLoad(
+            String key,
+            Class<T> type,
+            Duration ttl,
+            Supplier<T> loader
+    );
+
+    Duration getRemainingTtl(String key);
+
+    public <T> T refreshAhead(
+            String key,
+            Class<T> type,
+            Duration ttl,
+            Duration refreshThreshold,
+            Supplier<T> loader
     );
 
 }

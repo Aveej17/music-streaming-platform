@@ -43,6 +43,10 @@ public class Artist {
         return Set.copyOf(roles);
     }
 
+    public void setRoles(Set<ArtistRole> roles) {
+        this.roles = Set.copyOf(roles);
+    }
+
     public void addRole(ArtistRole role) {
         roles.add(role);
     }
