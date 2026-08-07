@@ -3,10 +3,11 @@ spring:
   application:
     name: music-streaming-platform
 
-  spring:
-    datasource:
+  profiles:
+    active: dev
 
-
+  datasource:
+  # Configured in application-dev.yml
 
   jpa:
     hibernate:
@@ -18,19 +19,34 @@ spring:
       hibernate:
         format_sql: true
 
-
   flyway:
     enabled: false
     locations: classpath:db/migration
     baseline-on-migrate: false
 
-  profiles:
-    active: dev
-
+  data:
+    redis:
+    # Configured in application-dev.yml
 
   docker:
     compose:
       enabled: false
+
+management:
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enabled: true
+
+  prometheus:
+    enabled: true
 
 logging:
 
@@ -44,14 +60,3 @@ logging:
     org.hibernate.SQL: DEBUG
 
     org.hibernate.orm.jdbc.bind: TRACE
-
-management:
-
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics,prometheus
-
-  endpoint:
-    health:
-      show-details: always

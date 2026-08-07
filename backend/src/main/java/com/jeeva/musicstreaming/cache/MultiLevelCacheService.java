@@ -96,12 +96,25 @@ public class MultiLevelCacheService implements CacheService {
             Supplier<T> loader
     ) {
 
-        return redisCache.getOrLoad(
+        Optional<T> local = localCache.get(key, type);
+
+        if (local.isPresent()) {
+            return local.get();
+        }
+
+        T value = redisCache.getOrLoad(
                 key,
                 type,
                 ttl,
                 loader
         );
+
+        localCache.put(
+                key,
+                value
+        );
+
+        return value;
     }
 
     @Override

@@ -5,36 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="23e83a3d-bda6-47c1-941b-df021ab4b180" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Docs/progress/day-09.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/MultiLevelCacheService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/VersionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/caffeine/LocalCacheService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/lock/DistributedLockService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/lock/RedisDistributedLockService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/lock/RedisLockConstants.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/metrics/CacheMetrics.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/metrics/CacheMetricsConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/pubsub/CacheInvalidationEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/pubsub/CacheInvalidationPublisher.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/pubsub/CacheInvalidationSubscriber.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/pubsub/RedisMessageSubscriber.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/pubsub/RedisPubSubConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisVersionService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/UpdateArtistRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/dto/UpdateArtistResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheConstants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheKeyGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheKeyGenerator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/CacheService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisCacheService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/redis/RedisCacheService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/AlbumService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/AlbumService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/ArtistService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/ArtistService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/application/CatalogQueryServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/ArtistController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/controller/ArtistController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Artist.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/catalog/domain/model/Artist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/MultiLevelCacheService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/jeeva/musicstreaming/cache/MultiLevelCacheService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application-dev.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
     </list>
@@ -92,7 +66,7 @@
     &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;com.intellij.ide.FileNotInSourceRootChecker.no.check&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;milestone/v2-caching-layer&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/music-streaming-platform&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,

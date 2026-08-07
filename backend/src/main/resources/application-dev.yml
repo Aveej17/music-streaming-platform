@@ -1,7 +1,24 @@
 spring:
   datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      username: ${REDIS_USERNAME}
+      password: ${REDIS_PASSWORD}
 
-logging:
-  level:
-    com.jeeva.musicstreaming: DEBUG
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
+
+storage:
+  r2:
+    accountId: ${R2_ACCOUNT_ID}
+    endpoint: ${R2_ENDPOINT}
+    accessKey: ${R2_ACCESS_KEY}
+    secretKey: ${R2_SECRET_KEY}
+    bucket: ${R2_BUCKET}
