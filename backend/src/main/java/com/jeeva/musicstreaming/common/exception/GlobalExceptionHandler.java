@@ -17,6 +17,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -86,6 +88,24 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 ErrorCode.INTERNAL_SERVER_ERROR,
                 "Something went wrong.",
+                request
+        );
+    }
+
+    @ExceptionHandler({
+            CannotCreateTransactionException.class,
+            DataAccessResourceFailureException.class
+    })
+    public ResponseEntity<ApiError> handleDatabaseUnavailable(
+            Exception ex,
+            HttpServletRequest request) {
+
+        log.error("Database unavailable. path={}", request.getRequestURI(), ex);
+
+        return buildError(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                ErrorCode.DATABASE_UNAVAILABLE,
+                "Database is temporarily unavailable. Please try again later.",
                 request
         );
     }

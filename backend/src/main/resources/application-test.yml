@@ -1,3 +1,10 @@
-spring:
+app:
   datasource:
-    url: jdbc:postgresql://localhost:5432/music_streaming_test
+    primary:
+      url: jdbc:postgresql://localhost:5432/music_streaming_test
+      username: ${DB_USERNAME:postgres}
+      password: ${DB_PASSWORD:postgres}
+    replica:
+      url: jdbc:postgresql://localhost:5432/music_streaming_test
+      username: ${DB_USERNAME:postgres}
+      password: ${DB_PASSWORD:postgres}

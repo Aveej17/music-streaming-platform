@@ -14,6 +14,7 @@ import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -29,6 +30,7 @@ public class AlbumService {
     private final CacheKeyGenerator cacheKeyGenerator;
     private final CacheInvalidationPublisher cacheInvalidationPublisher;
 
+    @Transactional
     public CreateAlbumResponse createAlbum(CreateAlbumRequest request) {
 
         log.info(
@@ -61,6 +63,7 @@ public class AlbumService {
         );
     }
 
+    @Transactional
     public void publishAlbum(UUID albumId) {
 
         log.info(

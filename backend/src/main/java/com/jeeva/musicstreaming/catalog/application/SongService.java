@@ -11,10 +11,10 @@ import com.jeeva.musicstreaming.catalog.exception.AlbumNotFoundException;
 import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
 import com.jeeva.musicstreaming.storage.dto.UploadResult;
 import com.jeeva.musicstreaming.storage.service.StorageService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;

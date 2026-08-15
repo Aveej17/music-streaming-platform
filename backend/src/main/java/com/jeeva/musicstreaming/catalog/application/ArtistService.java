@@ -8,10 +8,10 @@ import com.jeeva.musicstreaming.catalog.dto.CreateArtistResponse;
 import com.jeeva.musicstreaming.catalog.dto.UpdateArtistRequest;
 import com.jeeva.musicstreaming.catalog.dto.UpdateArtistResponse;
 import com.jeeva.musicstreaming.catalog.exception.ArtistNotFoundException;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -23,6 +23,7 @@ public class ArtistService {
     private final ArtistRepository artistRepository;
     private final VersionService versionService;
 
+    @Transactional
     public CreateArtistResponse createArtist(CreateArtistRequest request) {
 
         log.info(

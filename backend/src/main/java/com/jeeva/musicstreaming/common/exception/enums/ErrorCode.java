@@ -37,4 +37,6 @@ public enum ErrorCode {
     UNSUPPORTED_AUDIO_FORMAT,
 
     FILE_UPLOAD_FAILED,
+
+    DATABASE_UNAVAILABLE,
 }

@@ -51,8 +51,19 @@ spring:
         request.timeout.ms: 3000
         delivery.timeout.ms: 10000
 
+app:
+  database:
+    routing:
+      replica-circuit-breaker:
+        failure-threshold: 3
+        open-duration: 30s
+
 
 management:
+
+  health:
+    db:
+      enabled: false
 
   endpoints:
     web:
@@ -62,6 +73,11 @@ management:
   endpoint:
     health:
       show-details: always
+      group:
+        read:
+          include: readDatabase
+        write:
+          include: primaryDatabase
   metrics:
     enabled: true
 
